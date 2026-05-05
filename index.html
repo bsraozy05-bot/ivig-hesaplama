@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>IVIG Doz Hesaplama</title>
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    padding: 40px;
+    background-color: #f4f6f8;
+}
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 400px;
+    margin: auto;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+input {
+    padding: 10px;
+    margin: 10px;
+    width: 80%;
+}
+button {
+    padding: 10px 20px;
+    background: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 8px;
+}
+.result {
+    margin-top: 20px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>IVIG Doz Hesaplama</h2>
+    <p>Primer immün yetmezlik için</p>
+
+    <input type="number" id="weight" placeholder="Hasta kilosu (kg)">
+    <br>
+
+    <input type="number" id="dose" placeholder="Doz (g/kg) örn: 0.4">
+    <br>
+
+    <button onclick="calculate()">Hesapla</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function calculate() {
+    let weight = document.getElementById("weight").value;
+    let dose = document.getElementById("dose").value;
+
+    let totalDose = weight * dose;
+
+    document.getElementById("result").innerHTML =
+        "Toplam IVIG dozu: " + totalDose.toFixed(2) + " gram";
+}
+</script>
+
+</body>
+</html>
